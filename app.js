@@ -163,8 +163,7 @@ Jawahar Kala Kendra|Culture & Bazaars|Charles Correa-designed arts centre with g
 Masala Chowk|Culture & Bazaars|Open-air street food court at Ram Niwas Garden.|₹10–20 entry
 Johri Bazaar|Culture & Bazaars|Historic market for jewellery, gemstones and traditional wear.|Free
 Bapu Bazaar|Culture & Bazaars|Busy market for textiles, mojris and handicrafts.|Free
-Tripolia Bazaar|Culture & Bazaars|Market for lac bangles, brassware and carpets.|Free`.split('
-').map(line => {
+Tripolia Bazaar|Culture & Bazaars|Market for lac bangles, brassware and carpets.|Free`.split('\n').map(line => {
   const [name, cat, desc, fee] = line.split('|');
   return { name, cat, desc, fee, isFree: /^Free/.test(fee) };
 });
@@ -189,8 +188,7 @@ const PRODUCTS = `1|Blue Pottery Vase|Pottery|Amer Road Studio|1800|Blue Pottery
 17|Brass Diya Lamp|Decor & Gifts|Tripolia Bazaar|1400|Tripolia Brass Workers|0|
 18|Makrana Marble Elephant|Decor & Gifts|Chandpole Bazaar|2200|Chandpole Marble Carvers|1|
 19|Carved Wooden Camel|Decor & Gifts|Kishanpole Bazaar|450|Kishanpole Woodcarvers|0|
-20|Royal Festive Hamper|Decor & Gifts|Bapu Bazaar|1599|Curated by Jaipur Mart|0|`.split('
-').map(line => {
+20|Royal Festive Hamper|Decor & Gifts|Bapu Bazaar|1599|Curated by Jaipur Mart|0|`.split('\n').map(line => {
   const [id, name, cat, market, price, artisan, fragile, variants] = line.split('|');
   return {
     id: +id,
@@ -258,8 +256,7 @@ Sisodia & Vidyadhar Bagh|Mid-Range|Broadway Inn (3.7★)|₹2,335|Rooftop pool, 
 Sisodia & Vidyadhar Bagh|Boutique|Sunar Bagh (4.6★)|Check live dates|Restored palace by the gardens
 Patrika Gate|Budget|The Orion Express (4.2★)|₹1,123|Clean rooms, Malviya Nagar
 Patrika Gate|Budget|Hotel Royal Empire (3.9★)|₹1,320|Rooftop pool, free breakfast
-Patrika Gate|Mid-Range|Treebo Anchorage (3.9★)|₹1,876|Free breakfast and Wi-Fi, 5 min away`.split('
-').map(l => l.split('|'));
+Patrika Gate|Mid-Range|Treebo Anchorage (3.9★)|₹1,876|Free breakfast and Wi-Fi, 5 min away`.split('\n').map(l => l.split('|'));
 
 /* PERSISTENT STATE */
 let cart = JSON.parse(localStorage.getItem('jm_cart') || '{}');
