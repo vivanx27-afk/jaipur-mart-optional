@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jaipur Mart — Est. 1727 · Artisanal Crafts &amp; Heritage Guide</title>
+<meta name="description" content="Curated Rajasthani handicrafts from Jaipur's historic bazaars—blue pottery, Sanganeri block prints, mojris, and kundan—paired with an insider guide to forts, rooftops, and stays.">
+<meta name="theme-color" content="#3d0c1e">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="site-data.js" onerror="window.SITE_DATA={}"></script>
+</head>
+<body>
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div id="progress"></div>
+<div id="page-curtain" aria-hidden="true"></div>
+
+<header>
+  <a class="brand" href="#/home">
+    <span id="brand-mandala" aria-hidden="true"></span>
+    <span>Jaipur Mart</span>
+    <span class="est">Est. 1727</span>
+  </a>
+  <nav>
+    <a href="#/home">Home</a>
+    <a href="#/places">Explore</a>
+    <a href="#/shop">Shop</a>
+    <a href="#/markets">Markets</a>
+    <a href="#/stay">Stay</a>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-btn magnetic" id="search-btn" title="Search Jaipur Mart" aria-label="Search">⌕</button>
+    <button class="icon-btn magnetic" id="wish-btn" title="Saved Items" aria-label="Wishlist">♡<span class="badge" id="wish-count" data-count="0">0</span></button>
+    <button class="icon-btn magnetic" id="cart-btn" title="Shopping Bag" aria-label="Cart">⛁<span class="badge" id="cart-count" data-count="0">0</span></button>
+    <button class="icon-btn magnetic" id="theme-btn" title="Toggle Appearance" aria-label="Theme">◐</button>
+  </div>
+</header>
+
+<div id="search-overlay">
+  <div class="search-wrap">
+    <input id="global-q" placeholder="Search forts, blue pottery, Johri Bazaar, rooftop cafes…" autocomplete="off">
+    <button id="search-close" aria-label="Close search">×</button>
+    <div id="global-results"></div>
+  </div>
+</div>
+
+<!-- HOME -->
+<main id="home" class="page">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Jaipur · Rajputana · Est. 1727</span>
+      <h1>
+        <span class="reveal-line"><span>The Pink City,</span></span>
+        <span class="reveal-line"><span><em>crafted by hand.</em></span></span>
+      </h1>
+      <p class="hero-lede">Quartz blue pottery from Amer Road, hand-block textiles from Sanganer, and camel-leather mojris from Bapu Bazaar—paired with an insider’s guide to the forts, gardens, and rooftops that inspired them.</p>
+      <div class="hero-ctas">
+        <a class="btn magnetic" href="#/shop">Explore the Collection</a>
+        <a class="btn outline magnetic" href="#/places">City &amp; Fort Guide</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="jharokha-frame" id="hero-arch">
+        <div class="jharokha-inner">
+          <div class="arch-sun" data-parallax="0.18"></div>
+          <svg class="arch-skyline" viewBox="0 0 600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="fortGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6b1832"/>
+                <stop offset="100%" stop-color="#2a0712"/>
+              </linearGradient>
+              <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9e3b53" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#4a0e22" stop-opacity="0.9"/>
+              </linearGradient>
+            </defs>
+            <!-- Aravalli Hills -->
+            <path fill="url(#hillGrad)" d="M0,420 L0,230 Q90,175 180,215 T360,195 T520,210 L600,185 L600,420 Z"/>
+            <!-- Hawa Mahal / Palace Silhouette -->
+            <path fill="url(#fortGrad)" d="
+              M0,420 L0,295 L35,295 L35,265 Q50,242 65,265 L65,295
+              L105,295 L105,235 L120,235 L120,205 Q138,176 156,205 L156,235 L172,235 L172,295
+              L215,295 L215,215 L232,215 L232,175 L252,175 L252,145 Q275,112 298,145 L298,175 L318,175 L318,215 L335,215 L335,295
+              L378,295 L378,235 L395,235 L395,205 Q412,178 429,205 L429,235 L445,235 L445,295
+              L488,295 L488,260 Q505,236 522,260 L522,295 L560,295 L560,272 Q575,254 590,272 L590,295 L600,295 L600,420 Z"/>
+            <!-- Lit Jharokha Windows -->
+            <g fill="#f6c96b" opacity="0.85">
+              <circle cx="138" cy="222" r="3"/><circle cx="138" cy="248" r="3"/><circle cx="138" cy="272" r="3"/>
+              <circle cx="275" cy="162" r="3.5"/><circle cx="275" cy="190" r="3.5"/><circle cx="275" cy="218" r="3.5"/><circle cx="275" cy="246" r="3.5"/>
+              <circle cx="242" cy="202" r="2.8"/><circle cx="242" cy="230" r="2.8"/><circle cx="242" cy="258" r="2.8"/>
+              <circle cx="308" cy="202" r="2.8"/><circle cx="308" cy="230" r="2.8"/><circle cx="308" cy="258" r="2.8"/>
+              <circle cx="412" cy="222" r="3"/><circle cx="412" cy="248" r="3"/><circle cx="412" cy="272" r="3"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <svg class="heritage-seal" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="seal-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+        <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="0.8"/>
+        <circle cx="60" cy="60" r="30" fill="none" stroke="currentColor" stroke-width="0.8"/>
+        <text font-size="8.5" letter-spacing="3.2" fill="currentColor"><textPath href="#seal-circle">JAIPUR · EST. 1727 · THE PINK CITY ·</textPath></text>
+        <text x="60" y="66" text-anchor="middle" font-size="18" font-family="Cormorant Garamond, serif" font-weight="700" fill="currentColor">JM</text>
+      </svg>
+      <div class="jharokha-caption">Plate I · Sunset silhouettes over the Aravalli ramparts</div>
+    </div>
+  </div>
+
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
+
+  <div class="stats-strip reveal">
+    <div class="stat-box"><strong data-count-to="41">0</strong><span>Monuments &amp; Spots</span></div>
+    <div class="stat-box"><strong data-count-to="20">0</strong><span>Artisan Crafts</span></div>
+    <div class="stat-box"><strong data-count-to="16">0</strong><span>Historic Bazaars</span></div>
+    <div class="stat-box"><strong data-count-to="28">0</strong><span>Curated Stays</span></div>
+  </div>
+
+  <div class="section-head reveal">
+    <span class="eyebrow">Directory</span>
+    <h2>Begin Your Journey</h2>
+    <div class="divider-ornament">✦</div>
+  </div>
+  <div class="feature-tiles reveal" id="home-tiles"></div>
+
+  <div class="section-head reveal">
+    <span class="eyebrow">Curated Itineraries</span>
+    <h2>Explore by Mood</h2>
+    <p>Select a mood to inspect entry fares, nearby stays, and local dining</p>
+    <div class="divider-ornament">✦</div>
+  </div>
+  <div class="filter-bar reveal" id="mood-pills"></div>
+  <div class="cards-grid" id="mood-grid"></div>
+
+  <div class="section-head reveal" style="margin-top: 76px;">
+    <span class="eyebrow">From the Workshops</span>
+    <h2>Featured Crafts</h2>
+    <p>Direct from Jaipur’s master craftspeople with double-boxed nationwide shipping</p>
+    <div class="divider-ornament">✦</div>
+  </div>
+  <div class="h-scroll" id="featured-crafts"></div>
+</main>
+
+<!-- PLACES -->
+<section id="places" class="page">
+  <div class="section-head">
+    <span class="eyebrow">Architectural &amp; Cultural Guide</span>
+    <h2>Explore Jaipur</h2>
+    <p>Filter by entry type and select any landmark for architectural views, nearby hotels, and dining</p>
+    <div class="divider-ornament">✦</div>
+  </div>
+  <div class="filter-bar" id="place-pills"></div>
+  <div class="toolbar"><input id="place-search" placeholder="Filter monuments, gardens, rooftops…"></div>
+  <div class="cards-grid" id="place-grid"></div>
+  <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:28px;">
+    Composite Ticket covers Amber Palace, Hawa Mahal, Jantar Mantar, Nahargarh Fort, Albert Hall, Sisodia Rani Bagh, Vidyadhar Bagh, and Isarlat. Rates are indicative; verify at the gate.
+  </p>
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="page">
+  <div class="section-head">
+    <span class="eyebrow">The Artisanal Store</span>
+    <h2>Jaipur Craft Collection</h2>
+    <p>Filter by craft discipline or by the historic bazaar where each piece originates</p>
+    <div class="divider-ornament">✦</div>
+  </div>
+  <div class="filter-bar" id="shop-pills"></div>
+  <div class="toolbar">
+    <input id="shop-search" placeholder="Search crafts…">
+    <select id="shop-market"></select>
+    <button class="btn outline magnetic" id="bulk-quote-btn">Bulk &amp; Wedding Inquiries</button>
+  </div>
+  <div class="cards-grid" id="shop-grid"></div>
+</section>
+
+<!-- MARKETS -->
+<section id="markets" class="page">
+  <div class="section-head">
+    <span class="eyebrow">Bazaar Directory</span>
+    <h2>Where Locals Source Crafts</h2>
+    <p>From negotiable Old City street markets to certified state emporiums and design studios</p>
+    <div class="divider-ornament">✦</div>
+  </div>
+  <div id="markets-list"></div>
+</section>
+
+<!-- STAY -->
+<section id="stay" class="page">
+  <div class="section-head">
+    <span class="eyebrow">Accommodation Guide</span>
+    <h2>Stay Near the Landmarks</h2>
+    <p>Indicative nightly tariffs for two adults, organized by neighborhood and tier</p>
+    <div class="divider-ornament">✦</div>
+  </div>
+  <div class="filter-bar" id="hotel-pills"></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Neighborhood</th><th>Property</th><th>Category</th><th>Tariff / Night</th><th>Highlights</th></tr></thead>
+      <tbody id="hotel-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>Jaipur Mart</h3>
+      <p>Celebrating the living craft traditions of Rajasthan since 1727. Every item in our catalog reflects centuries-old techniques passed down through Jaipur’s artisan guilds.</p>
+      <p style="font-size:12px;margin-top:12px;">MI Road &amp; Amer Road Studio · Jaipur, Rajasthan 302001</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="#/places">Forts &amp; Palaces</a>
+      <a href="#/places">Sunset Viewpoints</a>
+      <a href="#/markets">Old City Bazaars</a>
+      <a href="#/stay">Heritage Stays</a>
+    </div>
+    <div>
+      <h4>Craft Guilds</h4>
+      <a href="#/shop">Amer Blue Pottery</a>
+      <a href="#/shop">Sanganer Block Prints</a>
+      <a href="#/shop">Johri Kundan &amp; Meenakari</a>
+      <a href="#/shop">Bapu Bazaar Mojris</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© Jaipur Mart · Full-Stack Heritage Edition (HTML · CSS · JS · Python · Java)</span>
+    <span>Add your own photos in <code>site-data.js</code> anytime.</span>
+  </div>
+</footer>
+
+<!-- Overlays & Drawers -->
+<div id="veil"></div>
+
+<aside id="cart-drawer" class="drawer" aria-label="Shopping Bag">
+  <div class="drawer-head"><h3>Shopping Bag</h3><button id="cart-close" aria-label="Close bag">×</button></div>
+  <div class="drawer-body" id="cart-items"></div>
+  <div class="drawer-foot">
+    <div id="cart-totals"></div>
+    <div class="pin-box">
+      <label for="pincode">Delivery Pincode:</label>
+      <input id="pincode" maxlength="6" placeholder="302001">
+    </div>
+    <div id="delivery-est" class="est-note" style="display:none"></div>
+    <button class="btn magnetic" id="checkout-btn" style="width:100%;margin-top:14px">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<aside id="wish-drawer" class="drawer" aria-label="Saved Crafts">
+  <div class="drawer-head"><h3>Saved Pieces</h3><button id="wish-close" aria-label="Close saved items">×</button></div>
+  <div class="drawer-body" id="wish-items"></div>
+</aside>
+
+<div id="detail-view"></div>
+<div id="modal"><div class="modal-box" id="modal-box"></div></div>
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
